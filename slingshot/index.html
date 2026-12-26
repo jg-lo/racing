@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slingshot</title>
+<meta name="claude:search" content="A pixel art pack racing game in the browser. The player starts last of twelve vintage cars on a 90 second village road race, tucks in behind rivals to build a tow, then pulls out and fires a slingshot to get past. Steering plus one button, by keyboard, gamepad or touch. Top-down view with a slight lean, plum outlines, crowds, bunting and a dog. In the spirit of retro arcade racers and slipstream racing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="The race"></canvas>
+
+<div id="hud" hidden>
+  <div id="place"><strong id="pos">12th</strong><span>of 12</span></div>
+  <button id="pause">Pause</button>
+  <p id="hint"></p>
+</div>
+<div id="big" aria-live="polite"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><div id="tFire">Sling</div></div>
+
+<main id="menu"><div class="frame">
+  <section id="home">
+    <h1>Slingshot</h1>
+    <p class="lead">Twelve cars, one country lane, and you start last.</p>
+    <ol id="how">
+      <li><canvas width="60" height="46"></canvas><b>Tuck in</b>Sit behind a car. Its tow fills your slingshot.</li>
+      <li><canvas width="60" height="46"></canvas><b>Pull out</b>Find a gap. A full slingshot beats two halves.</li>
+      <li><canvas width="60" height="46"></canvas><b>Fire</b>Not in a bend, or you'll run wide.</li>
+    </ol>
+    <div class="row"><button id="play" class="go">Race</button><p id="record"></p></div>
+    <div class="row foot"><p id="keys"><kbd>Left</kbd> <kbd>Right</kbd> steer <kbd>Space</kbd> fire</p><p id="keysTouch">Left thumb steers. Right thumb fires.</p><div class="opts"></div></div>
+  </section>
+  <section id="panel" hidden>
+    <h1 id="pt"></h1>
+    <p id="pp"></p>
+    <ol id="table"></ol>
+    <div class="row"><button id="p1" class="go"></button><button id="p2"></button><button id="p3"></button></div>
+    <div class="opts"></div>
+  </section>
+</div></main>
+<script src="race.js"></script>
+<script src="art.js"></script>
+<script src="draw.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
