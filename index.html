@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket Laps</title>
+<meta name="description" content="A snappy top-down pixel art racing game. Steer, slide, and beat your best time.">
+<meta name="claude:search" content="A top-down arcade racing game in the browser. The player steers a rattly vintage car round a village dirt track for three laps of about half a minute, sliding through tight corners with one button and earning a burst of speed for a good slide, against the clock and their own best times. Plays with keyboard, gamepad or touch, shown as a 1980 arcade game, a green handheld, a 16-bit console or a 32-bit console with polygons. In the spirit of Micro Machines, Super Sprint and other retro arcade racers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true" hidden></canvas>
+<canvas id="cv" aria-label="Race track"></canvas>
+
+<div id="hud" hidden>
+  <div id="score"><b id="lap">Lap 1/3</b><strong id="clock">0:00.0</strong><b id="best"></b></div>
+  <button id="pause">Pause</button>
+  <p id="hint"></p>
+</div>
+<div id="big" aria-live="polite"></div>
+
+<div id="touch" hidden><div id="stick"><i></i></div><div id="tSlide">Slide</div></div>
+
+<main id="menu"><div class="frame">
+  <section id="home">
+    <h1>Pocket Laps</h1>
+    <p class="lead">Three laps of Mill Farm in a car that is mostly rattle. Same track, same car, any era.</p>
+    <div class="row"><button id="play" class="go">Race</button><p id="record"></p></div>
+    <div id="eras" role="radiogroup" aria-label="Era"></div>
+    <div id="keys">
+      <p><kbd>A</kbd> <kbd>D</kbd> or <kbd>Left</kbd> <kbd>Right</kbd> steer</p>
+      <p><kbd>Space</kbd> or <kbd>Down</kbd> slide, brake</p>
+      <p class="more"><kbd>1</kbd> to <kbd>4</kbd> change era</p>
+      <p class="more"><kbd>C</kbd> change camera</p>
+    </div>
+    <p id="keysTouch">Left thumb points the car. Right thumb slides and brakes.</p>
+    <p class="tip">Hold a slide until the dust turns gold, then let go for a kick of speed.</p>
+    <div class="opts"><button class="view"></button></div>
+  </section>
+  <section id="panel" hidden>
+    <h1 id="pt"></h1>
+    <p id="pp"></p>
+    <ol id="laps"></ol>
+    <div class="row"><button id="p1" class="go"></button><button id="p2"></button><button id="p3"></button></div>
+    <div class="opts"><button class="view"></button></div>
+  </section>
+</div></main>
+<script src="track.js"></script>
+<script src="sim.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="old.js"></script>
+<script src="solid.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
