@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bumper Crop</title>
+<meta name="claude:search" content="A pixel art knockout racing game in the browser. Eight little bumper cars with big-headed drivers slide round a tiny farm track that fits on one screen, and the last car over the line each lap is out. Steering plus one boost button, by keyboard, gamepad or touch. Fixed top-down view, plum outlines, cheering crowd, hay bales and a dog. In the spirit of Super Sprint, Super Off Road and Micro Machines.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="The race"></canvas>
+
+<div id="hud" hidden>
+  <ol id="strip" aria-label="Running order"></ol>
+  <button id="pause">Pause</button>
+  <p id="hint"></p>
+</div>
+<div id="big" aria-live="polite"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><div id="tFire">Boost</div></div>
+
+<main id="menu"><div class="frame">
+  <section id="home">
+    <h1>Bumper Crop</h1>
+    <p class="lead">Eight cars on a tiny farm track. Last over the line each lap is out.</p>
+    <ol id="how">
+      <li><canvas></canvas><b>Slide</b>Steer hard and the tail lets go. Sliding earns boosts.</li>
+      <li><canvas></canvas><b>Boost</b>Hold up to three. Use one to pass, or to save your skin.</li>
+      <li><canvas></canvas><b>Bump</b>A boosting car hits twice as hard. Send them wide.</li>
+    </ol>
+    <div class="row"><button id="play" class="go"></button><ol id="ladder" aria-label="Races won"></ol></div>
+    <div class="row foot"><p id="keys"><kbd>Left</kbd> <kbd>Right</kbd> steer <kbd>Space</kbd> boost</p><p id="keysTouch">Left thumb points the way. Right thumb boosts.</p><div class="opts"></div></div>
+  </section>
+  <section id="panel" hidden>
+    <h1 id="pt"></h1>
+    <p id="pp"></p>
+    <div class="row"><button id="p1" class="go"></button><button id="p2"></button><button id="p3"></button></div>
+    <div class="opts"></div>
+  </section>
+</div></main>
+<script src="race.js"></script>
+<script src="art.js"></script>
+<script src="draw.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
