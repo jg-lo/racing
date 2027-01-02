@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close Call</title>
+<meta name="claude:search" content="An arcade road racing game in the browser, seen from low behind the car. You drive a little red roadster from a village fete to a floodlit city through two-way traffic, past eleven rivals, in about 90 seconds. Near misses and the wrong side of the road fill your boost. Steering plus one button, by keyboard, gamepad or touch. Chunky pixels, bright flat colours and plum outlines, in the spirit of OutRun and Burnout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="The race"></canvas>
+<div id="hud" hidden>
+  <p id="place" aria-live="off"></p>
+  <div id="way" aria-hidden="true"></div>
+  <button id="pause">Pause</button>
+  <p id="hint"></p>
+  <div id="tank" role="img" aria-label="Boost"><b></b><span>Full! Hold boost</span></div>
+  <div id="pops" aria-hidden="true"></div>
+</div>
+<div id="big" aria-live="polite"></div>
+<div id="touch" hidden><div id="tL">&lsaquo;</div><div id="tR">&rsaquo;</div><div id="tFire">Boost</div></div>
+
+<main id="menu"><div class="frame">
+  <section id="home">
+    <h1>Close Call</h1>
+    <p class="lead">One road, two-way traffic, eleven cars to catch.</p>
+    <ol id="how">
+      <li><b>Shave past traffic</b> to fill your boost.</li>
+      <li><b>Drive on the wrong side</b> and it fills by itself.</li>
+      <li><b>Burn it</b> to get past the others. Finish in the top three.</li>
+    </ol>
+    <div class="row"><button id="play" class="go"></button><ol id="ladder" aria-label="Races"></ol></div>
+    <div class="row foot"><p id="keys"><kbd>Left</kbd> <kbd>Right</kbd> steer <kbd>Space</kbd> boost</p><p id="keysTouch">Left thumb steers. Right thumb boosts.</p><div class="opts"></div></div>
+  </section>
+  <section id="panel" hidden>
+    <h1 id="pt"></h1>
+    <p id="pp"></p>
+    <div class="row"><button id="p1" class="go"></button><button id="p2"></button><button id="p3"></button></div>
+    <div class="opts"></div>
+  </section>
+</div></main>
+<script src="road.js"></script>
+<script src="race.js"></script>
+<script src="gl.js"></script>
+<script src="models.js"></script>
+<script src="world.js"></script>
+<script src="draw.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
