@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Classic Cup</title>
+<meta name="claude:search" content="An old-school circuit racing game in the browser. You drive a small sixties coupe over three laps of a hilly country circuit against seven rivals, with gas, brake and steering, from behind the car or from the bonnet. Keyboard, gamepad or touch. Sunny 3D graphics with shiny cars, shadows, a grandstand and trees, in the spirit of nineties arcade racers such as Daytona USA, Sega Rally and Need for Speed: Porsche Unleashed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="The race"></canvas>
+<div id="hud" hidden>
+  <p id="pos"><b></b><span></span></p>
+  <p id="lap"><span>Lap</span><b></b></p>
+  <div id="clock"><b></b><span></span></div>
+  <canvas id="map" width="360" height="200" aria-hidden="true"></canvas>
+  <canvas id="dial" width="400" height="300" aria-hidden="true"></canvas>
+  <button id="pause">Pause</button>
+</div>
+<div id="big" aria-live="polite"></div>
+<div id="touch" hidden><i id="tL">&#9664;</i><i id="tR">&#9654;</i><i id="tB">Brake</i><i id="tG">Gas</i></div>
+<main id="menu">
+  <section id="home">
+    <h1>Classic Cup</h1>
+    <p>Three laps. Eight cars. You start at the back.</p>
+    <div class="row" id="classes"></div>
+    <p id="best"></p>
+    <p class="keys"><kbd>&uarr;</kbd> gas <kbd>&darr;</kbd> brake <kbd>&larr;</kbd><kbd>&rarr;</kbd> steer <kbd>C</kbd> camera <kbd>R</kbd> restart</p>
+    <div class="opts row"></div>
+  </section>
+  <section id="panel" hidden>
+    <h1 id="pt"></h1><ol id="table"></ol><p id="pp"></p>
+    <div class="row"><button id="p1"></button><button id="p2"></button><button id="p3"></button></div>
+    <div class="opts row"></div>
+  </section>
+</main>
+<p id="load">Opening the circuit&hellip;</p>
+<script src="lib/three.min.js"></script>
+<script src="track.js"></script>
+<script src="race.js"></script>
+<script src="paint.js"></script>
+<script src="cars.js"></script>
+<script src="scene.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
