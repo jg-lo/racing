@@ -3,44 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>Classic Cup</title>
-<meta name="claude:search" content="An old-school circuit racing game in the browser. You drive a small sixties coupe over three laps of a hilly country circuit against seven rivals, with gas, brake and steering, from behind the car or from the bonnet. Keyboard, gamepad or touch. Sunny 3D graphics with shiny cars, shadows, a grandstand and trees, in the spirit of nineties arcade racers such as Daytona USA, Sega Rally and Need for Speed: Porsche Unleashed.">
+<meta name="claude:search" content="An old-school road racing game in the browser. You drive a small sixties coupe over two laps of a European lake road against seven rivals: promenade, cliff gallery, hairpin climb, stone viaduct, plane-tree avenue and a cobbled old town, in low evening sun. Gas, brake and steering with keyboard, gamepad or touch. In the spirit of Need for Speed: Porsche Unleashed.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="cv" aria-label="The race"></canvas>
 <div id="hud" hidden>
-  <p id="pos"><b></b><span></span></p>
-  <p id="lap"><span>Lap</span><b></b></p>
-  <div id="clock"><b></b><span></span></div>
+  <p id="pos"><b></b><span>/8</span></p>
+  <div id="gaps"><p id="ahead" hidden><i></i><span></span><b></b></p><p id="behind" hidden><i></i><span></span><b></b></p></div>
+  <div id="clock"><b></b><p id="lap"><span>Lap</span> <b></b></p><p id="split"></p></div>
   <canvas id="map" width="360" height="200" aria-hidden="true"></canvas>
-  <canvas id="dial" width="400" height="300" aria-hidden="true"></canvas>
+  <p id="tow">Slipstream</p>
+  <canvas id="dial" width="400" height="400" aria-hidden="true"></canvas>
   <button id="pause">Pause</button>
+  <p id="warn" hidden>Wrong way</p>
 </div>
 <div id="big" aria-live="polite"></div>
-<div id="touch" hidden><i id="tL">&#9664;</i><i id="tR">&#9654;</i><i id="tB">Brake</i><i id="tG">Gas</i></div>
+<div id="touch" hidden><i id="tL">&#9664;&#xFE0E;</i><i id="tR">&#9654;&#xFE0E;</i><i id="tB">Brake</i><i id="tG">Gas</i></div>
 <main id="menu">
   <section id="home">
     <h1>Classic Cup</h1>
-    <p>Three laps. Eight cars. You start at the back.</p>
-    <div class="row" id="classes"></div>
-    <p id="best"></p>
-    <p class="keys"><kbd>&uarr;</kbd> gas <kbd>&darr;</kbd> brake <kbd>&larr;</kbd><kbd>&rarr;</kbd> steer <kbd>C</kbd> camera <kbd>R</kbd> restart</p>
-    <div class="opts row"></div>
+    <canvas id="route" width="640" height="380" aria-hidden="true"></canvas>
+    <div id="card">
+      <p>Two laps of the lake road, 2.6 km each. Eight cars. You start at the back.</p>
+      <div class="row" id="classes"></div>
+      <p id="best"></p>
+      <p class="keys"><span><kbd>&uarr;</kbd> gas</span><span><kbd>&darr;</kbd> brake</span><span><kbd>&larr;</kbd><kbd>&rarr;</kbd> steer</span><span><kbd>C</kbd> camera</span><span><kbd>L</kbd> racing line</span><span><kbd>R</kbd> restart</span></p>
+      <div class="opts row"></div>
+    </div>
   </section>
   <section id="panel" hidden>
-    <h1 id="pt"></h1><ol id="table"></ol><p id="pp"></p>
+    <h1 id="pt"></h1><p id="pp"></p><ol id="table"></ol>
     <div class="row"><button id="p1"></button><button id="p2"></button><button id="p3"></button></div>
     <div class="opts row"></div>
   </section>
 </main>
-<p id="load">Opening the circuit&hellip;</p>
+<p id="load">Opening the road&hellip;</p>
 <script src="lib/three.min.js"></script>
 <script src="track.js"></script>
 <script src="race.js"></script>
 <script src="paint.js"></script>
 <script src="cars.js"></script>
 <script src="scene.js"></script>
+<script src="places.js"></script>
+<script src="post.js"></script>
+<script src="view.js"></script>
 <script src="sound.js"></script>
 <script src="main.js"></script>
 </body>
